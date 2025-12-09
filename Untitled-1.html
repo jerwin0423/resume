@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jerwin R. Ragasa - Resume</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 60px 40px;
+            color: white;
+        }
+        
+        .header-grid {
+            display: grid;
+            grid-template-columns: 1fr 280px;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .header-left h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: white;
+            letter-spacing: 1px;
+        }
+        
+        .header-left h2 {
+            font-size: 1.3rem;
+            font-weight: 400;
+            margin-bottom: 20px;
+            color: rgba(255, 255, 255, 0.95);
+        }
+        
+        .header-left p {
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+        
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .photo-container {
+            position: relative;
+        }
+        
+        .photo-frame {
+            width: 280px;
+            height: 280px;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            border: 4px solid white;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+            background: white;
+        }
+        
+        .photo-frame:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .content {
+            padding: 50px 40px;
+            background: white;
+        }
+        
+        .section {
+            margin-bottom: 50px;
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title i {
+            color: #764ba2;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .info-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s;
+        }
+        
+        .info-card:hover {
+            background: #e9ecef;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .info-label {
+            font-weight: 600;
+            color: #667eea;
+            font-size: 0.85rem;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .info-value {
+            color: #333;
+            font-size: 1rem;
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+            border-left: 2px solid #667eea;
+        }
+        
+        .timeline-item {
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -36px;
+            top: 5px;
+            width: 10px;
+            height: 10px;
+            background: #667eea;
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.2);
+        }
+        
+        .timeline-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .timeline-date {
+            color: #764ba2;
+            font-weight: 500;
+            font-size: 0.95rem;
+            margin-bottom: 5px;
+        }
+        
+        .timeline-location {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+        }
+        
+        .timeline-desc {
+            color: #555;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+        
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .skill-item {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(102, 126, 234, 0.3);
+        }
+        
+        .skill-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .reference-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s;
+        }
+        
+        .reference-card:hover {
+            background: #e9ecef;
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .reference-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .reference-position {
+            color: #667eea;
+            font-weight: 500;
+            font-size: 0.95rem;
+            margin-bottom: 3px;
+        }
+        
+        .reference-contact {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .certification {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 30px;
+            border: 2px solid #667eea;
+        }
+        
+        .cert-text {
+            color: #555;
+            font-size: 1rem;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .signature {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+        
+        .signature-label {
+            color: #666;
+            font-style: italic;
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 20px 10px;
+            }
+            
+            .header {
+                padding: 40px 25px;
+            }
+            
+            .header-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-left h1 {
+                font-size: 2rem;
+            }
+            
+            .header-left h2 {
+                font-size: 1.1rem;
+            }
+            
+            .content {
+                padding: 30px 25px;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .photo-container {
+                max-width: 220px;
+                margin: 0 auto;
+            }
+            
+            .photo-frame {
+                width: 220px;
+                height: 220px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <div class="header">
+            <div class="header-grid">
+                <div class="header-left">
+                    <h1>JERWIN R. RAGASA</h1>
+                    <h2>Tech Professional</h2>
+                    <p>To enhance my skill and gain more experiences in the field of technology and innovation</p>
+                    
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Villamar Caoayan, Ilocos Sur</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+63 9511786760</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>ragasa23jerwin@gmail.com</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="photo-container">
+                    <div class="photo-frame">
+                        <img src="jerw.jpg" alt="Jerwin R. Ragasa">
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="section">
+                <h2 class="section-title">
+                    <i class="fas fa-user-circle"></i>
+                    Personal Information
+                </h2>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <div class="info-label">Date of Birth</div>
+                        <div class="info-value">April 23, 2005</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Place of Birth</div>
+                        <div class="info-value">Villamar Caoayan, Ilocos Sur</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Citizenship</div>
+                        <div class="info-value">Filipino</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Age</div>
+                        <div class="info-value">20 years old</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Gender</div>
+                        <div class="info-value">Male</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Civil Status</div>
+                        <div class="info-value">Single</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Religion</div>
+                        <div class="info-value">Roman Catholic</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2 class="section-title">
+                    <i class="fas fa-users"></i>
+                    Family Background
+                </h2>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <div class="info-label">Father's Name</div>
+                        <div class="info-value">Roy B. Ragasa</div>
+                        <div class="info-label" style="margin-top: 15px;">Occupation</div>
+                        <div class="info-value">Construction</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Mother's Name</div>
+                        <div class="info-value">Jonalyn R. Ragasa</div>
+                        <div class="info-label" style="margin-top: 15px;">Occupation</div>
+                        <div class="info-value">OFW</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2 class="section-title">
+                    <i class="fas fa-graduation-cap"></i>
+                    Educational Background
+                </h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-title">Villamar Caoayan Elementary School</div>
+                        <div class="timeline-date">2011 - 2017</div>
+                        <div class="timeline-location">Villamar Caoayan, Ilocos Sur</div>
+                        <div class="timeline-desc">Primary Education</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-title">Pantay Tamurong National High School</div>
+                        <div class="timeline-date">2017 - 2023</div>
+                        <div class="timeline-location">Pantay Tamurong Caoayan, Ilocos Sur</div>
+                        <div class="timeline-desc">Secondary Education</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-title">Ilocos Sur Community College</div>
+                        <div class="timeline-date">2023 - 2024</div>
+                        <div class="timeline-location">Zone 5, Bantay, Ilocos Sur</div>
+                        <div class="timeline-desc">Tertiary Education</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2 class="section-title">
+                    <i class="fas fa-code"></i>
+                    Skills
+                </h2>
+                <div class="skills-container">
+                    <div class="skill-item">
+                        <i class="fas fa-laptop"></i>
+                        Computer Literate
+                    </div>
+                    <div class="skill-item">
+                        <i class="fas fa-print"></i>
+                        Printer Technician
+                    </div>
+                    <div class="skill-item">
+                        <i class="fas fa-mobile-alt"></i>
+                        Mobile Phone Repair
+                    </div>
+                    <div class="skill-item">
+                        <i class="fas fa-desktop"></i>
+                        Desktop Maintenance
+                    </div>
+                    <div class="skill-item">
+                        <i class="fas fa-lightbulb"></i>
+                        Willing to Learn
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2 class="section-title">
+                    <i class="fas fa-briefcase"></i>
+                    On Job Training Experience
+                </h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-title">On-the-Job Training</div>
+                        <div class="timeline-location">Police Station at Municipality of Caoayan, Ilocos Sur</div>
+                        <div class="timeline-desc">Successfully completed training program, gaining practical experience in administrative and technical support roles within a law enforcement environment.</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2 class="section-title">
+                    <i class="fas fa-id-badge"></i>
+                    Character References
+                </h2>
+                <div class="reference-card">
+                    <div class="reference-name">Hannah Vivit</div>
+                    <div class="reference-position">BSIT3-A Adviser</div>
+                    <div class="reference-contact">Ilocos Sur Community College</div>
+                </div>
+                <div class="reference-card">
+                    <div class="reference-name">Albert Q. Quilenderino</div>
+                    <div class="reference-position">Brgy. Captain, Villamar Caoayan, Ilocos Sur</div>
+                    <div class="reference-contact"><i class="fas fa-phone"></i> +63 9533025661</div>
+                </div>
+            </div>
+            
+            <div class="certification">
+                <div class="cert-text">I hereby certify that the above information is true and correct to the best of my knowledge and belief.</div>
+                <div class="signature">JERWIN R. RAGASA</div>
+                <div class="signature-label">Applicant</div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
